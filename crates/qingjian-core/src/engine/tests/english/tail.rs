@@ -1,9 +1,6 @@
 //! 句末英文词并入整句（`kaifarust` → 开发rust）：与拼音读法比分、个人数据不左右比分、原样上屏不学成英文词。
 
-use crate::engine::tests::{SAMPLE, WordLearner, engine, texts_of};
-use crate::sentence::LanguageModel;
-use crate::{Candidate, CandidateKind, Engine, Learner};
-use qingjian_dictionary::{Dictionary, WordList};
+use super::*;
 
 /// 句末的英文词：`kaifarust` → 开发rust 排第一，拼音行是 `kai'fa'rust`，上屏吃掉整段并把 rust 记进个人英文词表。
 #[test]
@@ -253,7 +250,7 @@ fn a_raw_committed_mixed_input_does_not_block_the_english_tail() {
 ///
 /// 上一个测试那条守卫靠 `split_english_tail`，只看得见句尾的英文；英文在中间时它返回 `None`，
 /// 于是整串照学不误——用户表里 `yongdockerbushuhenfangbian` 就是这么来的，学完还会顶到候选第一位。
-/// 这里靠的是英文词的长度上限。
+/// 这里靠的是长度上限（[`MAX_ENGLISH_WORD_LETTERS`]）。
 #[test]
 fn a_long_raw_commit_with_english_in_the_middle_is_not_learned() {
     struct Recorder(std::sync::Arc<std::sync::Mutex<Vec<String>>>);
@@ -434,6 +431,71 @@ fn chosen_exact_word_is_not_overridden_by_a_typo_sentence() {
     // 选过 奶龙 后：精确读音词不再被敲错变体 海龙 压下去
     engine.set_input("nailong");
     assert_eq!(texts_of(&engine)[0], "奶龙");
+}
+
+/// 句末中英混输的中文头段完整且原样读得通时，不该被敲错变体静默改写：
+/// 即使用户高频打过 `我在`，`woairust` / `woaigithub` 仍应出 `我爱rust` / `我爱GitHub` 而非 `我在rust`。
+#[test]
+fn mixed_tail_keeps_credible_typed_head_instead_of_typo_rewriting() {
+    const DICT: &str = "我\two\t900000\n爱\tai\t50000\n在\tzai\t500000\n我爱\two ai\t50000\n我在\two zai\t500000\n";
+    let words = WordList::parse("rust\trust\t3740\nGitHub\tgithub\t4800\n").unwrap();
+    let mut engine = Engine::new(Dictionary::parse(DICT).unwrap())
+        .with_english(words)
+        .with_learner(Box::new(WordLearner::default()));
+
+    // 模拟高频使用 我在，令 我在 在个人权重与词频上大幅领先 我爱
+    for _ in 0..20 {
+        engine.set_input("wozai");
+        let wozai = engine.query().unwrap().candidates.items[0].clone();
+        assert_eq!(wozai.text, "我在");
+        engine.commit(&wozai);
+    }
+
+    for (input, expected) in [("woairust", "我爱rust"), ("woaigithub", "我爱GitHub")] {
+        engine.set_input(input);
+        let first = engine.query().unwrap().candidates.items[0].clone();
+        assert_eq!(first.text, expected, "{input} 不应被纠错成 我在…");
+        assert_eq!(engine.commit(&first), expected);
+        assert!(engine.composition().is_empty());
+    }
+}
+
+/// 4+ 字母英文尾（`woairust`）与靠多处简拼硬凑的纯拼音（`ru s… t…` → 如上图）比分时应胜出；
+/// 两字母缩写尾（`kanyixx`）不触发简拼扣分，避免把 `看一下下` 误切成 `看一XX`。
+#[test]
+fn abbreviated_plain_reading_yields_to_four_letter_english_tail_but_not_two_letter_abbr() {
+    struct RushangtuModel;
+
+    impl LanguageModel for RushangtuModel {
+        fn log_prob(&self, _previous: Option<&str>, word: &str) -> Option<f64> {
+            match word {
+                "我爱" => Some(-10.1),
+                "如上图" => Some(-13.5),
+                "看" => Some(-6.0),
+                "一下" => Some(-5.5),
+                "一下下" => Some(-11.0),
+                "一" => Some(-4.5),
+                "下" => Some(-5.5),
+                _ => None,
+            }
+        }
+    }
+
+    const DICT: &str = "我\two\t900000\n爱\tai\t50000\n我爱\two ai\t50000\n\
+        如上图\tru shang tu\t80000\n如\tru\t20000\n上\tshang\t20000\n图\ttu\t20000\n\
+        看\tkan\t90000\n一\tyi\t90000\n下\txia\t90000\n一下\tyi xia\t80000\n一下下\tyi xia xia\t30000\n";
+    let words = WordList::parse("rust\trust\t3740\nXX\txx\t3500\n").unwrap();
+    let mut engine = Engine::new(Dictionary::parse(DICT).unwrap())
+        .with_language_model(Box::new(RushangtuModel))
+        .with_english(words);
+
+    engine.set_input("woairust");
+    let items = texts_of(&engine);
+    assert_eq!(items[0], "我爱rust");
+    assert_eq!(items[1], "我爱如上图");
+
+    engine.set_input("kanyixx");
+    assert_eq!(texts_of(&engine)[0], "看一下下");
 }
 
 #[test]
