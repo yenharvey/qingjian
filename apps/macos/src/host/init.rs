@@ -97,9 +97,9 @@ pub fn init(mtm: MainThreadMarker, info: &BundleInfo) -> Result<(), HostError> {
     // 附加词库：随包的领域词库 + 用户导入的、设置里下载的
     let user_dicts = user_dict_dirs();
     let user_dicts: Vec<&std::path::Path> = user_dicts.iter().map(PathBuf::as_path).collect();
-    // 用户导入的年号表：路径交给引擎按 mtime 热加载，设置页导入 / 移除之后不必重启
-    if let Some(dirs) = paths::user_dirs() {
-        engine.watch_reigns(dirs.reigns());
+    // 随包年号表（qingjian-dicts official/reigns）：启动时读一次，不热加载
+    if let Ok(path) = paths::resource("reigns.tsv") {
+        engine.load_reigns(&path);
     }
     engine.set_extra_dictionaries(extra_dictionaries::load(
         paths::bundled_dicts_dir().as_deref(),
