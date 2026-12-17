@@ -1,0 +1,724 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0100010000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100010000000000000001 /* AppDelegate.swift */; };
+		AA0100020000000000000001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100020000000000000001 /* SceneDelegate.swift */; };
+		AA0100030000000000000001 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100030000000000000001 /* HomeViewController.swift */; };
+		DD0000000000000000000019 /* HomeViewController+DeviceVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000017 /* HomeViewController+DeviceVerification.swift */; };
+		DD0000000000000000000016 /* HomeViewController+KeyboardDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000003 /* HomeViewController+KeyboardDelegate.swift */; };
+		AA0100040000000000000001 /* MemoryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100040000000000000001 /* MemoryProbe.swift */; };
+		AA0100050000000000000001 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100050000000000000001 /* SharedStore.swift */; };
+		DD0000000000000000000010 /* SharedStore+Files.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000000E /* SharedStore+Files.swift */; };
+		DD000000000000000000000A /* SharedStore+KeyboardSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000008 /* SharedStore+KeyboardSync.swift */; };
+		DD0000000000000000000004 /* SharedStore+Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000002 /* SharedStore+Preferences.swift */; };
+		AA0100060000000000000001 /* QingjianKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100060000000000000001 /* QingjianKeyboardView.swift */; };
+		DD0000000000000000000026 /* SyncNeonOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000025 /* SyncNeonOverlayView.swift */; };
+		DD0000000000000000000023 /* SharedRustKeyboardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000022 /* SharedRustKeyboardStore.swift */; };
+		DD0000000000000000000020 /* QingjianKeyboardView+Touch.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000001F /* QingjianKeyboardView+Touch.swift */; };
+		DD000000000000000000001D /* QingjianKeyboardView+RustHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000001C /* QingjianKeyboardView+RustHandle.swift */; };
+		DD000000000000000000001A /* QingjianKeyboardView+Overlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000019 /* QingjianKeyboardView+Overlays.swift */; };
+		DD0000000000000000000017 /* QingjianKeyboardView+InlineEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000016 /* QingjianKeyboardView+InlineEditor.swift */; };
+		DD0000000000000000000014 /* QingjianKeyboardView+HostAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000013 /* QingjianKeyboardView+HostAPI.swift */; };
+		DD0000000000000000000011 /* QingjianKeyboardView+DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000010 /* QingjianKeyboardView+DebugHooks.swift */; };
+		DD000000000000000000000E /* QingjianKeyboardView+Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000000D /* QingjianKeyboardView+Commands.swift */; };
+		DD000000000000000000000B /* QingjianKeyboardView+ClipboardThumbnails.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000000A /* QingjianKeyboardView+ClipboardThumbnails.swift */; };
+		DD0000000000000000000008 /* QingjianKeyboardView+Accessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000007 /* QingjianKeyboardView+Accessibility.swift */; };
+		DD0000000000000000000005 /* QingjianKeyboardDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000004 /* QingjianKeyboardDelegate.swift */; };
+		DD0000000000000000000002 /* KeyboardBridgeJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000001 /* KeyboardBridgeJSON.swift */; };
+		AA0100070000000000000001 /* M1BenchRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100090000000000000001 /* M1BenchRunner.swift */; };
+		AA0100090000000000000001 /* InlineEditorOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000C0000000000000001 /* InlineEditorOverlay.swift */; };
+		AA01000A0000000000000001 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000D0000000000000001 /* SettingsViewController.swift */; };
+		AA01000B0000000000000001 /* DiagnosticsLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000E0000000000000001 /* DiagnosticsLog.swift */; };
+		AA01000C0000000000000001 /* SecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000F0000000000000001 /* SecretStore.swift */; };
+		AA01000D0000000000000001 /* CloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100100000000000000001 /* CloudService.swift */; };
+		AA01000E0000000000000001 /* TranslateBarOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100110000000000000001 /* TranslateBarOverlay.swift */; };
+		AA01000F0000000000000001 /* CloudSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100120000000000000001 /* CloudSettingsViewController.swift */; };
+		AA0100100000000000000001 /* VoiceInputManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100130000000000000001 /* VoiceInputManager.swift */; };
+		AA0100110000000000000001 /* VoiceSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100140000000000000001 /* VoiceSheetViewController.swift */; };
+		AA0100120000000000000001 /* VoiceSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100150000000000000001 /* VoiceSettingsViewController.swift */; };
+		AA0100130000000000000001 /* ClipboardSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100160000000000000001 /* ClipboardSyncManager.swift */; };
+		AA0100140000000000000001 /* ClipboardSyncViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100170000000000000001 /* ClipboardSyncViewController.swift */; };
+		AA0100150000000000000001 /* DictionariesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100180000000000000001 /* DictionariesViewController.swift */; };
+		AA0100160000000000000001 /* VocabularyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100190000000000000001 /* VocabularyViewController.swift */; };
+		AA0100170000000000000001 /* StatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01001A0000000000000001 /* StatsViewController.swift */; };
+		AA0100180000000000000001 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01001C0000000000000001 /* AppTheme.swift */; };
+		AA0100190000000000000001 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01001D0000000000000001 /* AppStore.swift */; };
+		AA01001A0000000000000001 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01001E0000000000000001 /* HomeView.swift */; };
+		AA01001B0000000000000001 /* TypingSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01001F0000000000000001 /* TypingSettingsViews.swift */; };
+		AA01001C0000000000000001 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100200000000000000001 /* AppearanceSettingsView.swift */; };
+		AA01001D0000000000000001 /* PlaygroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100210000000000000001 /* PlaygroundView.swift */; };
+		AA01001E0000000000000001 /* VocabularySwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100220000000000000001 /* VocabularySwiftUIView.swift */; };
+		AA01001F0000000000000001 /* StatsSwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100230000000000000001 /* StatsSwiftUIView.swift */; };
+		AA0100200000000000000001 /* ServicesAndClipboardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100240000000000000001 /* ServicesAndClipboardViews.swift */; };
+		AA0100210000000000000001 /* DictionariesSwiftUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100250000000000000001 /* DictionariesSwiftUIView.swift */; };
+		AA0100220000000000000001 /* DataAndAboutViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100260000000000000001 /* DataAndAboutViews.swift */; };
+		AA0100230000000000000001 /* VoiceRelayIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100270000000000000001 /* VoiceRelayIPC.swift */; };
+		AA0100240000000000000001 /* VoiceRelayHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100280000000000000001 /* VoiceRelayHost.swift */; };
+		AA0100080000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB01000A0000000000000001 /* Assets.xcassets */; };
+		AA0200010000000000000001 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0200010000000000000001 /* KeyboardViewController.swift */; };
+		DD000000000000000000001F /* KeyboardViewController+ClipboardSignals.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000001D /* KeyboardViewController+ClipboardSignals.swift */; };
+		DD000000000000000000001C /* KeyboardViewController+KeyboardDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000005 /* KeyboardViewController+KeyboardDelegate.swift */; };
+		AA0200020000000000000001 /* MemoryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100040000000000000001 /* MemoryProbe.swift */; };
+		AA0200030000000000000001 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100050000000000000001 /* SharedStore.swift */; };
+		DD0000000000000000000013 /* SharedStore+Files.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000000E /* SharedStore+Files.swift */; };
+		DD000000000000000000000D /* SharedStore+KeyboardSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000008 /* SharedStore+KeyboardSync.swift */; };
+		DD0000000000000000000007 /* SharedStore+Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000002 /* SharedStore+Preferences.swift */; };
+		AA0200040000000000000001 /* QingjianKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100060000000000000001 /* QingjianKeyboardView.swift */; };
+		DD0000000000000000000027 /* SyncNeonOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000025 /* SyncNeonOverlayView.swift */; };
+		DD0000000000000000000024 /* SharedRustKeyboardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000022 /* SharedRustKeyboardStore.swift */; };
+		DD0000000000000000000021 /* QingjianKeyboardView+Touch.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000001F /* QingjianKeyboardView+Touch.swift */; };
+		DD000000000000000000001E /* QingjianKeyboardView+RustHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000001C /* QingjianKeyboardView+RustHandle.swift */; };
+		DD000000000000000000001B /* QingjianKeyboardView+Overlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000019 /* QingjianKeyboardView+Overlays.swift */; };
+		DD0000000000000000000018 /* QingjianKeyboardView+InlineEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000016 /* QingjianKeyboardView+InlineEditor.swift */; };
+		DD0000000000000000000015 /* QingjianKeyboardView+HostAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000013 /* QingjianKeyboardView+HostAPI.swift */; };
+		DD0000000000000000000012 /* QingjianKeyboardView+DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000010 /* QingjianKeyboardView+DebugHooks.swift */; };
+		DD000000000000000000000F /* QingjianKeyboardView+Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000000D /* QingjianKeyboardView+Commands.swift */; };
+		DD000000000000000000000C /* QingjianKeyboardView+ClipboardThumbnails.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000000000000000000000A /* QingjianKeyboardView+ClipboardThumbnails.swift */; };
+		DD0000000000000000000009 /* QingjianKeyboardView+Accessibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000007 /* QingjianKeyboardView+Accessibility.swift */; };
+		DD0000000000000000000006 /* QingjianKeyboardDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000004 /* QingjianKeyboardDelegate.swift */; };
+		DD0000000000000000000003 /* KeyboardBridgeJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000001 /* KeyboardBridgeJSON.swift */; };
+		AA0200060000000000000001 /* InlineEditorOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000C0000000000000001 /* InlineEditorOverlay.swift */; };
+		AA0200070000000000000001 /* DiagnosticsLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000E0000000000000001 /* DiagnosticsLog.swift */; };
+		AA0200080000000000000001 /* SecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB01000F0000000000000001 /* SecretStore.swift */; };
+		AA0200090000000000000001 /* CloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100100000000000000001 /* CloudService.swift */; };
+		AA02000A0000000000000001 /* TranslateBarOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100110000000000000001 /* TranslateBarOverlay.swift */; };
+		AA02000B0000000000000001 /* VoiceRelayIPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100270000000000000001 /* VoiceRelayIPC.swift */; };
+		AA0200050000000000000001 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = BB0300010000000000000001 /* Data */; };
+		AA0300010000000000000001 /* QingjianKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CC0200010000000000000001 /* QingjianKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DD0100010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FF0000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EE0200010000000000000001;
+			remoteInfo = QingjianKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CF0100010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA0300010000000000000001 /* QingjianKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		BB0100010000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/AppDelegate.swift; sourceTree = "<group>"; };
+		BB0100020000000000000001 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SceneDelegate.swift; sourceTree = "<group>"; };
+		BB0100030000000000000001 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/HomeViewController.swift; sourceTree = "<group>"; };
+		CC0000000000000000000017 /* HomeViewController+DeviceVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/HomeViewController+DeviceVerification.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000003 /* HomeViewController+KeyboardDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/HomeViewController+KeyboardDelegate.swift"; sourceTree = "<group>"; };
+		BB0100040000000000000001 /* MemoryProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/MemoryProbe.swift; sourceTree = "<group>"; };
+		BB0100050000000000000001 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SharedStore.swift; sourceTree = "<group>"; };
+		CC000000000000000000000E /* SharedStore+Files.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/SharedStore+Files.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000008 /* SharedStore+KeyboardSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/SharedStore+KeyboardSync.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000002 /* SharedStore+Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/SharedStore+Preferences.swift"; sourceTree = "<group>"; };
+		BB0100060000000000000001 /* QingjianKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/QingjianKeyboardView.swift; sourceTree = "<group>"; };
+		CC0000000000000000000025 /* SyncNeonOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SyncNeonOverlayView.swift; sourceTree = "<group>"; };
+		CC0000000000000000000022 /* SharedRustKeyboardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SharedRustKeyboardStore.swift; sourceTree = "<group>"; };
+		CC000000000000000000001F /* QingjianKeyboardView+Touch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+Touch.swift"; sourceTree = "<group>"; };
+		CC000000000000000000001C /* QingjianKeyboardView+RustHandle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+RustHandle.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000019 /* QingjianKeyboardView+Overlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+Overlays.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000016 /* QingjianKeyboardView+InlineEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+InlineEditor.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000013 /* QingjianKeyboardView+HostAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+HostAPI.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000010 /* QingjianKeyboardView+DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+DebugHooks.swift"; sourceTree = "<group>"; };
+		CC000000000000000000000D /* QingjianKeyboardView+Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+Commands.swift"; sourceTree = "<group>"; };
+		CC000000000000000000000A /* QingjianKeyboardView+ClipboardThumbnails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+ClipboardThumbnails.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000007 /* QingjianKeyboardView+Accessibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/QingjianKeyboardView+Accessibility.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000004 /* QingjianKeyboardDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/QingjianKeyboardDelegate.swift; sourceTree = "<group>"; };
+		CC0000000000000000000001 /* KeyboardBridgeJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/KeyboardBridgeJSON.swift; sourceTree = "<group>"; };
+		BB0100090000000000000001 /* M1BenchRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/M1BenchRunner.swift; sourceTree = "<group>"; };
+		BB01000C0000000000000001 /* InlineEditorOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/InlineEditorOverlay.swift; sourceTree = "<group>"; };
+		BB01000D0000000000000001 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/SettingsViewController.swift; sourceTree = "<group>"; };
+		BB01000E0000000000000001 /* DiagnosticsLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/DiagnosticsLog.swift; sourceTree = "<group>"; };
+		BB01000F0000000000000001 /* SecretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/SecretStore.swift; sourceTree = "<group>"; };
+		BB0100100000000000000001 /* CloudService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/CloudService.swift; sourceTree = "<group>"; };
+		BB0100110000000000000001 /* TranslateBarOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/TranslateBarOverlay.swift; sourceTree = "<group>"; };
+		BB0100120000000000000001 /* CloudSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/CloudSettingsViewController.swift; sourceTree = "<group>"; };
+		BB0100130000000000000001 /* VoiceInputManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VoiceInputManager.swift; sourceTree = "<group>"; };
+		BB0100140000000000000001 /* VoiceSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VoiceSheetViewController.swift; sourceTree = "<group>"; };
+		BB0100150000000000000001 /* VoiceSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VoiceSettingsViewController.swift; sourceTree = "<group>"; };
+		BB0100160000000000000001 /* ClipboardSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/ClipboardSyncManager.swift; sourceTree = "<group>"; };
+		BB0100170000000000000001 /* ClipboardSyncViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/ClipboardSyncViewController.swift; sourceTree = "<group>"; };
+		BB0100180000000000000001 /* DictionariesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/DictionariesViewController.swift; sourceTree = "<group>"; };
+		BB0100190000000000000001 /* VocabularyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VocabularyViewController.swift; sourceTree = "<group>"; };
+		BB01001A0000000000000001 /* StatsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/StatsViewController.swift; sourceTree = "<group>"; };
+		BB01001B0000000000000001 /* QingjianIOS-App-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "App/QingjianIOS-App-Bridging-Header.h"; sourceTree = "<group>"; };
+		BB01001C0000000000000001 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/AppTheme.swift; sourceTree = "<group>"; };
+		BB01001D0000000000000001 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/AppStore.swift; sourceTree = "<group>"; };
+		BB01001E0000000000000001 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/HomeView.swift; sourceTree = "<group>"; };
+		BB01001F0000000000000001 /* TypingSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/TypingSettingsViews.swift; sourceTree = "<group>"; };
+		BB0100200000000000000001 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/AppearanceSettingsView.swift; sourceTree = "<group>"; };
+		BB0100210000000000000001 /* PlaygroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/PlaygroundView.swift; sourceTree = "<group>"; };
+		BB0100220000000000000001 /* VocabularySwiftUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/VocabularySwiftUIView.swift; sourceTree = "<group>"; };
+		BB0100230000000000000001 /* StatsSwiftUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/StatsSwiftUIView.swift; sourceTree = "<group>"; };
+		BB0100240000000000000001 /* ServicesAndClipboardViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/ServicesAndClipboardViews.swift; sourceTree = "<group>"; };
+		BB0100250000000000000001 /* DictionariesSwiftUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/DictionariesSwiftUIView.swift; sourceTree = "<group>"; };
+		BB0100260000000000000001 /* DataAndAboutViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/UI/DataAndAboutViews.swift; sourceTree = "<group>"; };
+		BB0100270000000000000001 /* VoiceRelayIPC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/VoiceRelayIPC.swift; sourceTree = "<group>"; };
+		BB0100280000000000000001 /* VoiceRelayHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/VoiceRelayHost.swift; sourceTree = "<group>"; };
+		BB0100070000000000000001 /* QingjianIOS-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Shared/QingjianIOS-Bridging-Header.h"; sourceTree = "<group>"; };
+		BB0100080000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
+		BB01000A0000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = "<group>"; };
+		BB01000B0000000000000001 /* QingjianIOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App/QingjianIOS.entitlements; sourceTree = "<group>"; };
+		BB0200010000000000000001 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardExtension/KeyboardViewController.swift; sourceTree = "<group>"; };
+		CC000000000000000000001D /* KeyboardViewController+ClipboardSignals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeyboardExtension/KeyboardViewController+ClipboardSignals.swift"; sourceTree = "<group>"; };
+		CC0000000000000000000005 /* KeyboardViewController+KeyboardDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeyboardExtension/KeyboardViewController+KeyboardDelegate.swift"; sourceTree = "<group>"; };
+		BB0200020000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = KeyboardExtension/Info.plist; sourceTree = "<group>"; };
+		BB0200030000000000000001 /* QingjianKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeyboardExtension/QingjianKeyboard.entitlements; sourceTree = "<group>"; };
+		BB0300010000000000000001 /* Data */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources/Data; sourceTree = "<group>"; };
+		CC0100010000000000000001 /* QingjianIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QingjianIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0200010000000000000001 /* QingjianKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QingjianKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FB0100010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB0200010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GG0000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				GG0100010000000000000001 /* App */,
+				GG0200010000000000000001 /* Shared */,
+				GG0300010000000000000001 /* KeyboardExtension */,
+				GG0500010000000000000001 /* Resources */,
+				GG0400010000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GG0100010000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BB0100010000000000000001 /* AppDelegate.swift */,
+				BB0100020000000000000001 /* SceneDelegate.swift */,
+				BB0100030000000000000001 /* HomeViewController.swift */,
+				CC0000000000000000000017 /* HomeViewController+DeviceVerification.swift */,
+				CC0000000000000000000003 /* HomeViewController+KeyboardDelegate.swift */,
+				BB01000D0000000000000001 /* SettingsViewController.swift */,
+				BB0100120000000000000001 /* CloudSettingsViewController.swift */,
+				BB0100130000000000000001 /* VoiceInputManager.swift */,
+				BB0100280000000000000001 /* VoiceRelayHost.swift */,
+				BB0100140000000000000001 /* VoiceSheetViewController.swift */,
+				BB0100150000000000000001 /* VoiceSettingsViewController.swift */,
+				BB0100160000000000000001 /* ClipboardSyncManager.swift */,
+				BB0100170000000000000001 /* ClipboardSyncViewController.swift */,
+				BB0100180000000000000001 /* DictionariesViewController.swift */,
+				BB0100190000000000000001 /* VocabularyViewController.swift */,
+				BB01001A0000000000000001 /* StatsViewController.swift */,
+				BB01001B0000000000000001 /* QingjianIOS-App-Bridging-Header.h */,
+				BB01001C0000000000000001 /* AppTheme.swift */,
+				BB01001D0000000000000001 /* AppStore.swift */,
+				BB01001E0000000000000001 /* HomeView.swift */,
+				BB01001F0000000000000001 /* TypingSettingsViews.swift */,
+				BB0100200000000000000001 /* AppearanceSettingsView.swift */,
+				BB0100210000000000000001 /* PlaygroundView.swift */,
+				BB0100220000000000000001 /* VocabularySwiftUIView.swift */,
+				BB0100230000000000000001 /* StatsSwiftUIView.swift */,
+				BB0100240000000000000001 /* ServicesAndClipboardViews.swift */,
+				BB0100250000000000000001 /* DictionariesSwiftUIView.swift */,
+				BB0100260000000000000001 /* DataAndAboutViews.swift */,
+				BB0100080000000000000001 /* Info.plist */,
+				BB01000A0000000000000001 /* Assets.xcassets */,
+				BB01000B0000000000000001 /* QingjianIOS.entitlements */,
+			);
+			name = App;
+			sourceTree = "<group>";
+		};
+		GG0200010000000000000001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BB0100040000000000000001 /* MemoryProbe.swift */,
+				BB01000E0000000000000001 /* DiagnosticsLog.swift */,
+				BB01000F0000000000000001 /* SecretStore.swift */,
+				BB0100100000000000000001 /* CloudService.swift */,
+				BB0100110000000000000001 /* TranslateBarOverlay.swift */,
+				BB0100270000000000000001 /* VoiceRelayIPC.swift */,
+				BB0100050000000000000001 /* SharedStore.swift */,
+				CC000000000000000000000E /* SharedStore+Files.swift */,
+				CC0000000000000000000008 /* SharedStore+KeyboardSync.swift */,
+				CC0000000000000000000002 /* SharedStore+Preferences.swift */,
+				BB0100060000000000000001 /* QingjianKeyboardView.swift */,
+				CC0000000000000000000025 /* SyncNeonOverlayView.swift */,
+				CC0000000000000000000022 /* SharedRustKeyboardStore.swift */,
+				CC000000000000000000001F /* QingjianKeyboardView+Touch.swift */,
+				CC000000000000000000001C /* QingjianKeyboardView+RustHandle.swift */,
+				CC0000000000000000000019 /* QingjianKeyboardView+Overlays.swift */,
+				CC0000000000000000000016 /* QingjianKeyboardView+InlineEditor.swift */,
+				CC0000000000000000000013 /* QingjianKeyboardView+HostAPI.swift */,
+				CC0000000000000000000010 /* QingjianKeyboardView+DebugHooks.swift */,
+				CC000000000000000000000D /* QingjianKeyboardView+Commands.swift */,
+				CC000000000000000000000A /* QingjianKeyboardView+ClipboardThumbnails.swift */,
+				CC0000000000000000000007 /* QingjianKeyboardView+Accessibility.swift */,
+				CC0000000000000000000004 /* QingjianKeyboardDelegate.swift */,
+				CC0000000000000000000001 /* KeyboardBridgeJSON.swift */,
+				BB01000C0000000000000001 /* InlineEditorOverlay.swift */,
+				BB0100090000000000000001 /* M1BenchRunner.swift */,
+				BB0100070000000000000001 /* QingjianIOS-Bridging-Header.h */,
+			);
+			name = Shared;
+			sourceTree = "<group>";
+		};
+		GG0300010000000000000001 /* KeyboardExtension */ = {
+			isa = PBXGroup;
+			children = (
+				BB0200010000000000000001 /* KeyboardViewController.swift */,
+				CC000000000000000000001D /* KeyboardViewController+ClipboardSignals.swift */,
+				CC0000000000000000000005 /* KeyboardViewController+KeyboardDelegate.swift */,
+				BB0200020000000000000001 /* Info.plist */,
+				BB0200030000000000000001 /* QingjianKeyboard.entitlements */,
+			);
+			name = KeyboardExtension;
+			sourceTree = "<group>";
+		};
+		GG0500010000000000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BB0300010000000000000001 /* Data */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		GG0400010000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CC0100010000000000000001 /* QingjianIOS.app */,
+				CC0200010000000000000001 /* QingjianKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE0100010000000000000001 /* QingjianIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC0100010000000000000001 /* Build configuration list for PBXNativeTarget "QingjianIOS" */;
+			buildPhases = (
+				SB0100010000000000000001 /* Sources */,
+				FB0100010000000000000001 /* Frameworks */,
+				RB0100010000000000000001 /* Resources */,
+				CF0100010000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				TD0100010000000000000001 /* PBXTargetDependency */,
+			);
+			name = QingjianIOS;
+			productName = QingjianIOS;
+			productReference = CC0100010000000000000001 /* QingjianIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EE0200010000000000000001 /* QingjianKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC0200010000000000000001 /* Build configuration list for PBXNativeTarget "QingjianKeyboard" */;
+			buildPhases = (
+				SB0200010000000000000001 /* Sources */,
+				FB0200010000000000000001 /* Frameworks */,
+				RB0200010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QingjianKeyboard;
+			productName = QingjianKeyboard;
+			productReference = CC0200010000000000000001 /* QingjianKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FF0000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EE0100010000000000000001 = {
+						ProvisioningStyle = Automatic;
+					};
+					EE0200010000000000000001 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BC0000010000000000000001 /* Build configuration list for PBXProject "QingjianIOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				zh_CN,
+			);
+			mainGroup = GG0000010000000000000001;
+			productRefGroup = GG0400010000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE0100010000000000000001 /* QingjianIOS */,
+				EE0200010000000000000001 /* QingjianKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RB0100010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0100080000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RB0200010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0200050000000000000001 /* Data in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SB0100010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0100010000000000000001 /* AppDelegate.swift in Sources */,
+				AA0100020000000000000001 /* SceneDelegate.swift in Sources */,
+				AA0100030000000000000001 /* HomeViewController.swift in Sources */,
+				DD0000000000000000000019 /* HomeViewController+DeviceVerification.swift in Sources */,
+				DD0000000000000000000016 /* HomeViewController+KeyboardDelegate.swift in Sources */,
+				AA0100040000000000000001 /* MemoryProbe.swift in Sources */,
+				AA0100050000000000000001 /* SharedStore.swift in Sources */,
+				DD0000000000000000000010 /* SharedStore+Files.swift in Sources */,
+				DD000000000000000000000A /* SharedStore+KeyboardSync.swift in Sources */,
+				DD0000000000000000000004 /* SharedStore+Preferences.swift in Sources */,
+				AA0100060000000000000001 /* QingjianKeyboardView.swift in Sources */,
+				DD0000000000000000000026 /* SyncNeonOverlayView.swift in Sources */,
+				DD0000000000000000000023 /* SharedRustKeyboardStore.swift in Sources */,
+				DD0000000000000000000020 /* QingjianKeyboardView+Touch.swift in Sources */,
+				DD000000000000000000001D /* QingjianKeyboardView+RustHandle.swift in Sources */,
+				DD000000000000000000001A /* QingjianKeyboardView+Overlays.swift in Sources */,
+				DD0000000000000000000017 /* QingjianKeyboardView+InlineEditor.swift in Sources */,
+				DD0000000000000000000014 /* QingjianKeyboardView+HostAPI.swift in Sources */,
+				DD0000000000000000000011 /* QingjianKeyboardView+DebugHooks.swift in Sources */,
+				DD000000000000000000000E /* QingjianKeyboardView+Commands.swift in Sources */,
+				DD000000000000000000000B /* QingjianKeyboardView+ClipboardThumbnails.swift in Sources */,
+				DD0000000000000000000008 /* QingjianKeyboardView+Accessibility.swift in Sources */,
+				DD0000000000000000000005 /* QingjianKeyboardDelegate.swift in Sources */,
+				DD0000000000000000000002 /* KeyboardBridgeJSON.swift in Sources */,
+				AA0100090000000000000001 /* InlineEditorOverlay.swift in Sources */,
+				AA01000A0000000000000001 /* SettingsViewController.swift in Sources */,
+				AA01000B0000000000000001 /* DiagnosticsLog.swift in Sources */,
+				AA01000C0000000000000001 /* SecretStore.swift in Sources */,
+				AA01000D0000000000000001 /* CloudService.swift in Sources */,
+				AA01000E0000000000000001 /* TranslateBarOverlay.swift in Sources */,
+				AA01000F0000000000000001 /* CloudSettingsViewController.swift in Sources */,
+				AA0100100000000000000001 /* VoiceInputManager.swift in Sources */,
+				AA0100110000000000000001 /* VoiceSheetViewController.swift in Sources */,
+				AA0100120000000000000001 /* VoiceSettingsViewController.swift in Sources */,
+				AA0100130000000000000001 /* ClipboardSyncManager.swift in Sources */,
+				AA0100140000000000000001 /* ClipboardSyncViewController.swift in Sources */,
+				AA0100150000000000000001 /* DictionariesViewController.swift in Sources */,
+				AA0100160000000000000001 /* VocabularyViewController.swift in Sources */,
+				AA0100170000000000000001 /* StatsViewController.swift in Sources */,
+				AA0100180000000000000001 /* AppTheme.swift in Sources */,
+				AA0100190000000000000001 /* AppStore.swift in Sources */,
+				AA01001A0000000000000001 /* HomeView.swift in Sources */,
+				AA01001B0000000000000001 /* TypingSettingsViews.swift in Sources */,
+				AA01001C0000000000000001 /* AppearanceSettingsView.swift in Sources */,
+				AA01001D0000000000000001 /* PlaygroundView.swift in Sources */,
+				AA01001E0000000000000001 /* VocabularySwiftUIView.swift in Sources */,
+				AA01001F0000000000000001 /* StatsSwiftUIView.swift in Sources */,
+				AA0100200000000000000001 /* ServicesAndClipboardViews.swift in Sources */,
+				AA0100210000000000000001 /* DictionariesSwiftUIView.swift in Sources */,
+				AA0100220000000000000001 /* DataAndAboutViews.swift in Sources */,
+				AA0100230000000000000001 /* VoiceRelayIPC.swift in Sources */,
+				AA0100240000000000000001 /* VoiceRelayHost.swift in Sources */,
+				AA0100070000000000000001 /* M1BenchRunner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SB0200010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0200010000000000000001 /* KeyboardViewController.swift in Sources */,
+				DD000000000000000000001F /* KeyboardViewController+ClipboardSignals.swift in Sources */,
+				DD000000000000000000001C /* KeyboardViewController+KeyboardDelegate.swift in Sources */,
+				AA0200020000000000000001 /* MemoryProbe.swift in Sources */,
+				AA0200030000000000000001 /* SharedStore.swift in Sources */,
+				DD0000000000000000000013 /* SharedStore+Files.swift in Sources */,
+				DD000000000000000000000D /* SharedStore+KeyboardSync.swift in Sources */,
+				DD0000000000000000000007 /* SharedStore+Preferences.swift in Sources */,
+				AA0200040000000000000001 /* QingjianKeyboardView.swift in Sources */,
+				DD0000000000000000000027 /* SyncNeonOverlayView.swift in Sources */,
+				DD0000000000000000000024 /* SharedRustKeyboardStore.swift in Sources */,
+				DD0000000000000000000021 /* QingjianKeyboardView+Touch.swift in Sources */,
+				DD000000000000000000001E /* QingjianKeyboardView+RustHandle.swift in Sources */,
+				DD000000000000000000001B /* QingjianKeyboardView+Overlays.swift in Sources */,
+				DD0000000000000000000018 /* QingjianKeyboardView+InlineEditor.swift in Sources */,
+				DD0000000000000000000015 /* QingjianKeyboardView+HostAPI.swift in Sources */,
+				DD0000000000000000000012 /* QingjianKeyboardView+DebugHooks.swift in Sources */,
+				DD000000000000000000000F /* QingjianKeyboardView+Commands.swift in Sources */,
+				DD000000000000000000000C /* QingjianKeyboardView+ClipboardThumbnails.swift in Sources */,
+				DD0000000000000000000009 /* QingjianKeyboardView+Accessibility.swift in Sources */,
+				DD0000000000000000000006 /* QingjianKeyboardDelegate.swift in Sources */,
+				DD0000000000000000000003 /* KeyboardBridgeJSON.swift in Sources */,
+				AA0200060000000000000001 /* InlineEditorOverlay.swift in Sources */,
+				AA0200070000000000000001 /* DiagnosticsLog.swift in Sources */,
+				AA0200080000000000000001 /* SecretStore.swift in Sources */,
+				AA0200090000000000000001 /* CloudService.swift in Sources */,
+				AA02000A0000000000000001 /* TranslateBarOverlay.swift in Sources */,
+				AA02000B0000000000000001 /* VoiceRelayIPC.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		TD0100010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EE0200010000000000000001 /* QingjianKeyboard */;
+			targetProxy = DD0100010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BA0000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BZGSG4PJ52;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BA0000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BZGSG4PJ52;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BA0100010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/QingjianIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BZGSG4PJ52;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lqingjian_mobile_host",
+					"-framework",
+					"CoreText",
+					"-framework",
+					"CoreGraphics",
+					"-framework",
+					"CoreFoundation",
+					"-framework",
+					"Security",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.qingjian.inputmethod;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "App/QingjianIOS-App-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		BA0100020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/QingjianIOS.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BZGSG4PJ52;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				INFOPLIST_FILE = App/Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lqingjian_mobile_host",
+					"-framework",
+					"CoreText",
+					"-framework",
+					"CoreGraphics",
+					"-framework",
+					"CoreFoundation",
+					"-framework",
+					"Security",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.qingjian.inputmethod;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "App/QingjianIOS-App-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		BA0200010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = KeyboardExtension/QingjianKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BZGSG4PJ52;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lqingjian_mobile",
+					"-framework",
+					"CoreText",
+					"-framework",
+					"CoreGraphics",
+					"-framework",
+					"CoreFoundation",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.qingjian.inputmethod.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Shared/QingjianIOS-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		BA0200020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = KeyboardExtension/QingjianKeyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BZGSG4PJ52;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				INFOPLIST_FILE = KeyboardExtension/Info.plist;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/RustBridge",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lqingjian_mobile",
+					"-framework",
+					"CoreText",
+					"-framework",
+					"CoreGraphics",
+					"-framework",
+					"CoreFoundation",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.qingjian.inputmethod.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Shared/QingjianIOS-Bridging-Header.h";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BC0000010000000000000001 /* Build configuration list for PBXProject "QingjianIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0000010000000000000001 /* Debug */,
+				BA0000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC0100010000000000000001 /* Build configuration list for PBXNativeTarget "QingjianIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0100010000000000000001 /* Debug */,
+				BA0100020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BC0200010000000000000001 /* Build configuration list for PBXNativeTarget "QingjianKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0200010000000000000001 /* Debug */,
+				BA0200020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = FF0000010000000000000001 /* Project object */;
+}
