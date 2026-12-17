@@ -5,6 +5,8 @@ use serde_json::{Value, json};
 use super::ReplySchema;
 
 /// `response_format` 发哪种，按降级顺序排。
+// 不联网时只发 `json_object`，降级的几级用不上
+#[cfg_attr(not(feature = "network"), allow(dead_code))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ReplyFormat {
     JsonObject,
@@ -14,6 +16,7 @@ pub enum ReplyFormat {
 }
 
 impl ReplyFormat {
+    #[cfg(feature = "network")]
     pub fn from_index(index: u8) -> Self {
         match index {
             0 => Self::JsonObject,
@@ -22,11 +25,13 @@ impl ReplyFormat {
         }
     }
 
+    #[cfg(feature = "network")]
     pub fn index(self) -> u8 {
         self as u8
     }
 
     /// 被拒之后降到哪一级；已经最低就没有。
+    #[cfg(feature = "network")]
     pub fn fallback(self) -> Option<Self> {
         match self {
             Self::JsonObject => Some(Self::JsonSchema),

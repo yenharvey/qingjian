@@ -197,6 +197,8 @@ CLAUDE.md 只保留目录地图与规则，这里按 crate / app / tool 记读�
 - 参数兼容（测试连接、联想、释义、翻译共用一条路径，能力按客户端记住）：400 / 422 明确拒绝可选参数时省略 `temperature` / `reasoning_effort` / `thinking`；`max_tokens` 被拒改用 `max_completion_tokens` 并预留 4096 token 给推理，替代字段也被拒就报错，不去掉生成上限。
   每次重试都要实际改变请求，认证、限流、服务端错误与含糊的校验失败不降级。回复格式按 `json_object` → `json_schema` → 不约束逐级降，`json_schema` 用各调用方的 `ReplySchema`，**改了提示词的输出格式要同步改它**。
   回包解析前去掉 `service_tier`（OpenRouter 回 `"asap"` 会让 async-openai 的封闭枚举整条解析失败）。
+- 不联网部分：`network` 特性（`native-tls`、`rustls` 都带上它）关掉时只剩提示词、回复形状、解析与 `exchange`（拼请求体、从响应原文取结果），给自己收发 HTTP 的宿主用。
+  iOS 键盘扩展走这条路，请求体固定 `json_object`，不做上面的参数与回复格式降级。
 - 用量：每次 HTTP 尝试都计（含兼容重试），`api-usage.json` 只存计数，文件锁合并跨进程更新；缺 usage 记未知、不估算。另追加 `api-usage-hourly.tsv` 给统计页画图（`ApiUsageHours`）。
 - TLS 由 feature 选：缺省 `native-tls`（桌面与 cli）；安卓关缺省开 `rustls`（ring + `webpki-roots`，经 `tls_backend_preconfigured` 交给 reqwest；不用 `rustls-platform-verifier`：它在安卓要 Java 侧组件）。直接用 async-openai 的 `tools/gloss-gen` 自己开 `native-tls`。
 - `CloudGlossFiller`：释义兜底，独立线程，随包释义表没有的词上屏后攒批问，结果写进个人释义表 `user-glossary-<语言>.tsv`；另一条整段翻译线程给生词本时间线用。

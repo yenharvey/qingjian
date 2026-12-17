@@ -14,6 +14,7 @@ use serde_json::{Value, json};
 
 /// 报错是不是在说回复格式不支持。LM Studio 的报错体是 `{"error": "..."}` 字符串，不合 OpenAI 的错误结构，
 /// 会落到反序列化失败那一支，原文只在错误信息里，所以只看文字。
+#[cfg(feature = "network")]
 pub fn rejects_reply_format(error: &async_openai::error::OpenAIError) -> bool {
     let message = error.to_string();
     ["response_format", "json_object", "json_schema"]
@@ -58,6 +59,7 @@ mod tests {
         )
     }
 
+    #[cfg(feature = "network")]
     #[test]
     fn formats_fall_back_in_order_and_stop_at_unconstrained() {
         let mut format = ReplyFormat::JsonObject;
@@ -98,6 +100,7 @@ mod tests {
     }
 
     /// 回归 #515：LM Studio 的字符串报错体能认出来，思考类报错不误判。
+    #[cfg(feature = "network")]
     #[test]
     fn format_rejection_is_detected_from_the_message() {
         let lm_studio = async_openai::error::OpenAIError::JSONDeserialize(

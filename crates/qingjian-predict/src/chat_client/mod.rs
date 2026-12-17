@@ -20,16 +20,11 @@ use reqwest::header::{HeaderMap, HeaderValue};
 
 use crate::config::PredictConfig;
 use crate::error::PredictError;
-use crate::prompt::{self, Reply};
+use crate::exchange::quantize_temperature;
+use crate::prompt::{self, MAX_TOKENS, Reply, TEMPERATURE};
 use crate::reply::{self, ReplyFormat, ReplySchema};
 use crate::usage::ApiUsageStats;
 use parameters::RequestParameters;
-
-/// 联想回复的 token 上限：几条短句足够，防止模型长篇大论。
-const MAX_TOKENS: u32 = 200;
-
-/// 采样温度：联想要稳，不要花。
-const TEMPERATURE: f32 = 0.3;
 
 /// OpenCode Zen / Go 自 2026-09-06 起要求每个请求带这个头，值是同一会话内稳定的 ID，
 /// 他们靠它把同一会话路由到同一上游复用 prompt 缓存，缺了直接 400。
@@ -298,23 +293,6 @@ fn host_of(base_url: &str) -> Option<String> {
     reqwest::Url::parse(base_url)
         .ok()
         .and_then(|url| url.host_str().map(str::to_ascii_lowercase))
-}
-
-/// 请求体里的温度修成两位小数。f32 一进 `serde_json::Value` 就按 f64 存，会带上精度尾巴
-/// （0.3 → 0.300000011920929），智谱这类限制两位小数的接口直接 400（code 1210）。
-/// 各家接口都不拒绝合法值的两位小数表示，统一修无副作用。
-fn quantize_temperature(body: &mut serde_json::Value) {
-    let Some(fields) = body.as_object_mut() else {
-        return;
-    };
-    let Some(t) = fields.get("temperature").and_then(|v| v.as_f64()) else {
-        return;
-    };
-    let rounded = (t * 100.0).round() / 100.0;
-    fields.insert(
-        "temperature".to_owned(),
-        serde_json::Number::from_f64(rounded).into(),
-    );
 }
 
 /// 去掉请求里所有关思考参数，交给模型默认行为。返回是否真去掉了什么。

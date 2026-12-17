@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 
 use qingjian_core::{FilledGloss, Language};
 
-use super::prompt;
+use super::prompt::{self, MAX_TOKENS};
 use crate::chat_client::ChatClient;
 use crate::error::PredictError;
 use crate::suspension::Suspension;
@@ -14,9 +14,6 @@ pub const BATCH_WAIT: Duration = Duration::from_millis(1500);
 
 /// 一批最多几个词。
 pub const BATCH_SIZE: usize = 8;
-
-/// 回复的 token 上限：8 个词各两条短译词绰绰有余。
-const MAX_TOKENS: u32 = 600;
 
 /// 后台线程：攒词、发请求、回释义。
 pub struct GlossWorker {
